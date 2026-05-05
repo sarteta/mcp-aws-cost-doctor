@@ -79,8 +79,6 @@ def list_old_snapshots(ec2_client, min_age_days: int = 90) -> list[Finding]:
     """
     out: list[Finding] = []
     cutoff = dt.datetime.now(dt.timezone.utc) - dt.timedelta(days=min_age_days)
-    # Get account id
-    sts = ec2_client.meta.client.meta.partition  # placeholder for owner filter
     paginator = ec2_client.get_paginator("describe_snapshots")
     # Get this account's snapshots only (OwnerIds=['self'])
     for page in paginator.paginate(OwnerIds=["self"]):
