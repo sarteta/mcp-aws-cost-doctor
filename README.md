@@ -16,18 +16,23 @@ flowchart LR
     S -- ranked findings + est. monthly waste --> A
 ```
 
-## Tools exposed
+## Tools exposed (implemented)
 
 | Tool | Returns |
 |---|---|
-| `list_idle_ec2(region)` | EC2 instances with avg CPU < 5% over last 14 days |
 | `list_orphaned_ebs(region)` | Unattached EBS volumes (billed, never mounted) |
 | `list_old_snapshots(region, min_age_days=90)` | EBS snapshots whose source volume was deleted |
 | `list_unused_eips(region)` | Elastic IPs allocated but not associated |
-| `list_oversized_rds(region)` | RDS instances with avg CPU < 20% + connections < 10% of max |
-| `list_s3_no_lifecycle()` | S3 buckets with > 180 days of standard storage and no lifecycle policy |
-| `list_nat_in_dev_vpcs(region)` | NAT gateways in VPCs tagged `Env=dev|staging` |
-| `summarize_findings(region)` | Run all checks and return ranked CSV-style summary |
+| `summarize_findings(region)` | Run all implemented scanners + return ranked summary |
+
+## Roadmap
+
+Additional scanners planned (PRs welcome):
+
+- `list_idle_ec2(region)` — EC2 with avg CPU < 5% over last 14 days (needs CloudWatch)
+- `list_oversized_rds(region)` — RDS with avg CPU < 20% + low connections
+- `list_s3_no_lifecycle()` — S3 buckets with no lifecycle policy on standard storage
+- `list_nat_in_dev_vpcs(region)` — NAT gateways in VPCs tagged `Env=dev|staging`
 
 ## Why MCP
 
